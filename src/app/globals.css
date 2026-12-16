@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* Mouse or touch, so each gets its own hints and effects */
+@custom-variant touch (@media (hover: none));
+@custom-variant floating (@media (hover: hover) and (width >= 821px));
+
+@theme inline {
+  --font-sans: var(--font-mona), system-ui, sans-serif;
+}
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-desk: 821px;
+
+  --color-day: #f5f7fb;
+  --color-sky: #dfe8f8;
+  --color-ink: #0b1733;
+  --color-brand: #1f52ff;
+  --color-brand-deep: #0d3fe6;
+  --color-soft: #4c5a78;
+  --color-mist: #bccbe6;
+
+  --spacing-gut: clamp(20px, 4.2vw, 72px);
+  --spacing-section: clamp(90px, 10.5vw, 180px);
+  --radius-card: clamp(14px, 1.5vw, 26px);
+  --ease-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-enter: enter 1s var(--ease-glide) both;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+  }
+}
+
+/* Lets the before/after line in "The edit" glide instead of jump */
+@property --wipe {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-day);
+  }
+  body {
+    overflow-x: clip;
+    background: var(--color-day);
+    color: var(--color-ink);
+    font-size: clamp(16px, 1.15vw, 19px);
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 118%;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    border-radius: 8px;
+    outline: 3px solid var(--color-brand);
+    outline-offset: 4px;
+  }
+
+  /* Questions open and close smoothly where the browser supports it */
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.45s var(--ease-glide),
+      content-visibility 0.45s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
